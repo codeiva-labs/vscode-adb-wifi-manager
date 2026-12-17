@@ -1,71 +1,20 @@
-# adb-wifi-manager README
+# ADB Wi-Fi Manager
 
-This is the README for your extension "adb-wifi-manager". After writing up a brief description, we recommend including the following sections.
+Native VS Code GUI to connect, pair, QR-pair, and restart ADB over Wi-Fi.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+- **Wireless devices sidebar** — lists every Wi-Fi-connected device with its status (connected / offline / disconnected).
+- **Connect IP:Port** — connect to a device by entering its `IP:Port`.
+- **Pair with Pairing Code** — two-step pairing (`adb pair`).
+- **Pair with QR Code** — shows a QR code; pair automatically once the device's pairing service is discovered over mDNS.
+- **Restart ADB Server** — cleanly restart the ADB server.
+- Inline `Connect` / `Disconnect` / `Remove from Saved` actions on each device row; connected devices are remembered automatically.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Android SDK `platform-tools` (`adb`). The path is configured via the `adbWifi.adbPath` setting.
 
 ## Extension Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+- `adbWifi.adbPath` — full path to the `adb` executable. Defaults to `~/Library/Android/sdk/platform-tools/adb` on macOS, otherwise falls back to `adb` on `PATH`.
