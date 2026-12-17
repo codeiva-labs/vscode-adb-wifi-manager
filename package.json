@@ -1,0 +1,149 @@
+{
+  "name": "adb-wifi-manager",
+  "displayName": "ADB Wi-Fi Manager",
+  "description": "Native VS Code GUI to connect, pair, QR-pair, and restart ADB over Wi-Fi",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "ADB Wi-Fi Manager",
+      "properties": {
+        "adbWifi.adbPath": {
+          "type": "string",
+          "default": "/Users/farhan/Library/Android/sdk/platform-tools/adb",
+          "description": "Full path to the adb executable"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "adb-wifi-sidebar",
+          "title": "ADB Wi-Fi",
+          "icon": "$(device-mobile)"
+        }
+      ]
+    },
+    "views": {
+      "adb-wifi-sidebar": [
+        {
+          "id": "adbWifiDevices",
+          "name": "Wireless Devices"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "adbWifi.refresh",
+        "title": "Refresh Devices",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "adbWifi.connectNew",
+        "title": "Connect IP:Port",
+        "icon": "$(add)"
+      },
+      {
+        "command": "adbWifi.pairCode",
+        "title": "Pair with Pairing Code",
+        "icon": "$(key)"
+      },
+      {
+        "command": "adbWifi.pairQr",
+        "title": "Pair with QR Code",
+        "icon": {
+          "light": "icons/qr-light.svg",
+          "dark": "icons/qr-dark.svg"
+        }
+      },
+      {
+        "command": "adbWifi.restartServer",
+        "title": "Restart ADB Server",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "adbWifi.connectDevice",
+        "title": "Connect",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "adbWifi.disconnectDevice",
+        "title": "Disconnect",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "adbWifi.removeSaved",
+        "title": "Remove from Saved",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "adbWifi.connectNew",
+          "when": "view == adbWifiDevices",
+          "group": "navigation@1"
+        },
+        {
+          "command": "adbWifi.pairCode",
+          "when": "view == adbWifiDevices",
+          "group": "navigation@2"
+        },
+        {
+          "command": "adbWifi.pairQr",
+          "when": "view == adbWifiDevices",
+          "group": "navigation@3"
+        },
+        {
+          "command": "adbWifi.restartServer",
+          "when": "view == adbWifiDevices",
+          "group": "navigation@4"
+        },
+        {
+          "command": "adbWifi.refresh",
+          "when": "view == adbWifiDevices",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "adbWifi.connectDevice",
+          "when": "view == adbWifiDevices && viewItem == disconnected",
+          "group": "inline"
+        },
+        {
+          "command": "adbWifi.disconnectDevice",
+          "when": "view == adbWifiDevices && viewItem == connected",
+          "group": "inline"
+        },
+        {
+          "command": "adbWifi.removeSaved",
+          "when": "view == adbWifiDevices",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "bonjour-service": "^1.2.1",
+    "qrcode": "^1.5.3"
+  }
+}
